@@ -1,0 +1,223 @@
+/* Base Reset */
+body {
+  margin: 0;
+  font-family: "Quicksand", sans-serif;
+  background: linear-gradient(to bottom right, #fdf6f0, #e0f7fa);
+  color: #4b3f72;
+}
+
+/* Container */
+.container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 32px;
+  background-color: #fffaf5;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(200, 180, 255, 0.2);
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 48px;
+  font-family: "Caveat", cursive;
+  color: #a86aa4;
+  margin-bottom: 12px;
+  display: inline-block;
+  padding-bottom: 4px;
+  border-image: linear-gradient(to right, #a86aa4, #b0e0e6);
+  border-image-slice: 1;
+  border-bottom: 3px solid;
+}
+
+.subtitle {
+  font-size: 19.2px;
+  color: #6b5b95;
+}
+
+/* Form Section */
+.form-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 28.8px;
+  font-family: "Caveat", cursive;
+  color: #a86aa4;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 19.2px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6.4px;
+  font-weight: bold;
+  color: #6b5b95;
+}
+
+input {
+  width: 100%;
+  padding: 11.2px;
+  border: 2px dashed #d8bfd8;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 16px;
+}
+
+/* Book Room Button */
+.book-btn {
+  padding: 11.2px 22.4px;
+  background: linear-gradient(to right, #d8bfd8, #b0e0e6);
+  color: #4b3f72;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  font-family: "Quicksand", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(160, 120, 200, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.book-btn:hover {
+  transform: scale(1.05);
+}
+
+.checkout-btn {
+  align-self: flex-end;
+  margin-top: auto;
+  padding: 8px 16px;
+  background-color: #e57373;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.checkout-btn:hover {
+  background-color: #d32f2f;
+}
+
+/* Error Message */
+.error-message {
+  color: #e57373;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* Guest List */
+.guestlist-section {
+  margin-top: 32px;
+}
+
+.guest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+}
+
+.guest-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 100%;
+  background-color: #fce4ec;
+  border: 2px dotted #ba68c8;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(200, 160, 220, 0.2);
+  transition: transform 0.2s ease;
+  font-size: 16px;
+  position: relative;
+}
+
+.stay-message {
+  text-align: center;
+  font-weight: bold;
+  font-style: italic;
+  color: #6b5b95;
+  margin-top: 8px;
+}
+
+.guest-card:hover {
+  transform: scale(1.02);
+}
+
+.guest-card h3 {
+  margin-top: 0;
+  font-family: "Caveat", cursive;
+  font-size: 25.6px;
+  color: #8e44ad;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .container {
+    padding: 24px;
+    margin: 24px auto;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  input,
+  .book-btn,
+  .guest-card {
+    font-size: 15px;
+  }
+
+  .guest-list {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .guest-card h3 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+    margin: 16px auto;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .book-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .guest-card h3 {
+    font-size: 20px;
+  }
+}
