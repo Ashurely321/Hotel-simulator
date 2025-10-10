@@ -5,28 +5,38 @@ function Guest(name, room, duration) {
   this.duration = duration;
 }
 
-// Wait until the DOM is fully loaded before running any code
-document.addEventListener("DOMContentLoaded", function () {
-  // Select the guest list container
-  const guestList = document.querySelector(".guest-list");
+// Select the guest list container
+const guestList = document.querySelector(".guest-list");
 
-  // Listen for clicks on any "Check Out" button
-  guestList.addEventListener("click", function (e) {
-    // Check if the clicked element has the class "checkout-btn"
-    if (e.target.classList.contains("checkout-btn")) {
-      // Find the closest parent element with the class "guest-card"
-      const card = e.target.closest(".guest-card");
+// Listen for clicks on any "Check Out" button
+guestList.addEventListener("click", function (e) {
+  // Check if the clicked element has the class "checkout-btn"
+  if (e.target.classList.contains("checkout-btn")) {
+    // Find the closest parent element with the class "guest-card"
+    const card = e.target.closest(".guest-card");
 
-      // If a guest card was found, remove it from the DOM
-      if (card) {
-        card.remove();
+    // If a guest card was found, remove it from the DOM
+    if (card) {
+      const roomText = card.querySelector("p").textContent; // e.g., "Room: 101"
+      const roomNumber = parseInt(roomText.replace("Room: ", ""));
+      const index = guests.findIndex((g) => g.room === roomNumber);
+      if (index !== -1) {
+        guests.splice(index, 1); // remove from array
+        renderGuests(); // re-render UI
       }
     }
-  });
+  }
 });
 
 // Guest list array
-const guests = [];
+const guests = [
+  new Guest("Alice Johnson", 101, 2),
+  new Guest("Bob Martinez", 102, 3),
+  new Guest("Clara Singh", 103, 1),
+  new Guest("David Kim", 104, 4),
+];
+
+renderGuests();
 
 // Form submission handler
 document
